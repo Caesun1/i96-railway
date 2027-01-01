@@ -58,7 +58,7 @@
 
   <link rel="icon" href="images/logo.jpg" />
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=3" />
+  <link rel="stylesheet" href="css/style.css?v=4" />
 
   <!-- Meta Pixel Base Code -->
   <script>
@@ -298,6 +298,7 @@
                 <input type="text" id="name" name="name" autocomplete="name" placeholder="First and last name" required />
                 <span class="field__msg" data-msg-for="name"></span>
               </div>
+              <p class="form-contact-hint">Phone or email is required so we can reach you. Provide both if you can.</p>
               <div class="form-row form-row--2">
                 <div class="field">
                   <label for="phone">Phone</label>
@@ -305,8 +306,8 @@
                   <span class="field__msg" data-msg-for="phone"></span>
                 </div>
                 <div class="field">
-                  <label for="email">Email <span class="req">*</span></label>
-                  <input type="email" id="email" name="email" autocomplete="email" placeholder="you@email.com" required />
+                  <label for="email">Email</label>
+                  <input type="email" id="email" name="email" autocomplete="email" placeholder="you@email.com" />
                   <span class="field__msg" data-msg-for="email"></span>
                 </div>
               </div>
@@ -332,11 +333,11 @@
                   </select>
                 </div>
               </div>
-              <!-- SMS Consent Checkbox — required for 10DLC compliance -->
-              <div class="field sms-consent-field">
+              <!-- SMS Consent Checkbox — required for 10DLC/TCPA when a phone number is provided -->
+              <div class="field sms-consent-field" id="smsConsentField">
                 <label style="display:flex;flex-direction:row;align-items:flex-start;gap:10px;cursor:pointer;font-size:0.72rem;line-height:1.5;color:var(--color-text-faint);text-transform:none;text-align:left;">
-                  <input type="checkbox" id="smsConsent" name="smsConsent" required style="flex-shrink:0;width:16px;height:16px;min-width:16px;margin-top:2px;accent-color:var(--color-accent);cursor:pointer;" />
-                  <span style="text-transform:none;text-align:left;">By checking this box, you consent to receive marketing communications from Walker ISA 263, LLC DBA I-96 Home Buyers via SMS messages. Message frequency may vary. We won't share your details with any third parties. Consent is not a condition for any purchase. Standard message &amp; data rates may apply. You can opt out at any time by replying "STOP". For assistance, reply with "HELP" or contact us at <a href="tel:+16166996649" style="color:var(--color-accent);text-decoration:underline;">(616) 699-6649</a>. See our <a href="/privacy.html" target="_blank" style="color:var(--color-accent);text-decoration:underline;">Privacy Policy</a> and <a href="/terms.html" target="_blank" style="color:var(--color-accent);text-decoration:underline;">Terms of Use</a>.</span>
+                  <input type="checkbox" id="smsConsent" name="smsConsent" style="flex-shrink:0;width:16px;height:16px;min-width:16px;margin-top:2px;accent-color:var(--color-accent);cursor:pointer;" />
+                  <span style="text-transform:none;text-align:left;">By checking this box, you consent to receive marketing communications from Walker ISA 263, LLC DBA I-96 Home Buyers via SMS messages. Message frequency may vary. We won't share your details with any third parties. Consent is not a condition for any purchase. Standard message &amp; data rates may apply. You can opt out at any time by replying "STOP". For assistance, reply with "HELP" or contact us at <a href="tel:+16166996649" style="color:var(--color-accent);text-decoration:underline;">(616) 699-6649</a>. See our <a href="/privacy.html" target="_blank" style="color:var(--color-accent);text-decoration:underline;">Privacy Policy</a> and <a href="/terms.html" target="_blank" style="color:var(--color-accent);text-decoration:underline;">Terms of Use</a>. <span id="smsConsentHint">Required if you provide a phone number.</span></span>
                 </label>
                 <span class="field__msg" data-msg-for="smsConsent"></span>
               </div>
@@ -696,6 +697,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=2"></script>
 </body>
 </html>
