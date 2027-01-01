@@ -104,7 +104,31 @@
     return (v.replace(/\D/g, '').length >= 10);
   }
 
+  function phoneProvided() {
+    return !!(form.phone && form.phone.value.trim());
+  }
+
+  function syncSmsConsentRequirement() {
+    var box = form.smsConsent;
+    var hint = document.getElementById('smsConsentHint');
+    if (!box) return;
+    if (phoneProvided()) {
+      box.setAttribute('required', 'required');
+      if (hint) hint.textContent = 'Required because you entered a phone number.';
+    } else {
+      box.removeAttribute('required');
+      if (hint) hint.textContent = 'Required if you provide a phone number.';
+      setError('smsConsent', '');
+    }
+  }
+
   if (form) {
+    if (form.phone) {
+      form.phone.addEventListener('input', syncSmsConsentRequirement);
+      form.phone.addEventListener('change', syncSmsConsentRequirement);
+    }
+    syncSmsConsentRequirement();
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var smsConsent = form.smsConsent ? form.smsConsent.checked : false;
@@ -115,17 +139,23 @@
         email: form.email.value.trim(),
         condition: form.condition.value,
         timeline: form.timeline.value + (smsConsent ? ' | SMS consent: YES' : ' | SMS consent: NO'),
+        sms_consent: smsConsent,
       };
 
       var ok = true;
-      ['address', 'name', 'email'].forEach(function (k) {
+      ['address', 'name', 'phone', 'email', 'smsConsent'].forEach(function (k) {
         setError(k, '');
       });
       if (!data.address) { setError('address', 'Please enter the property address.'); ok = false; }
       if (!data.name) { setError('name', 'Please enter your name.'); ok = false; }
+      if (!data.phone && !data.email) {
+        setError('phone', 'Enter a phone number or email address.');
+        setError('email', 'Enter a phone number or email address.');
+        ok = false;
+      }
       if (data.phone && !validPhone(data.phone)) { setError('phone', 'Enter a valid phone number.'); ok = false; }
-      if (!validEmail(data.email)) { setError('email', 'Enter a valid email address.'); ok = false; }
-      if (!smsConsent) { setError('smsConsent', 'Please check the box to agree to SMS communications.'); ok = false; }
+      if (data.email && !validEmail(data.email)) { setError('email', 'Enter a valid email address.'); ok = false; }
+      if (data.phone && !smsConsent) { setError('smsConsent', 'Please check the box to agree to SMS communications.'); ok = false; }
       if (!ok) {
         var firstErr = form.querySelector('.field--error input, .field--error select');
         if (firstErr) firstErr.focus();
